@@ -1,0 +1,12 @@
+{
+  "knowledge_bases": {
+    "mind-pod": {
+      "detect": ["mind-pod.py", "INDEX.md"],
+      "howto": "Read `INDEX.md`, then `python3 mind-pod.py find <term>` or `pack <context>`. To save, follow its `CLAUDE.md`."
+    }
+  },
+  "requires": {
+    "skills/cve-check": ["mind_pod"],
+    "prompts/mind-pod-gather.md": ["mind_pod"]
+  }
+}
