@@ -13,6 +13,7 @@ export const kit: {
 	digest: boolean;
 	comment_rule: boolean;
 	guard: boolean;
+	mind_pod: string;
 } = JSON.parse(fs.readFileSync(path.join(ROOT, "kit.json"), "utf8"));
 
 export const isChild = process.env.PI_HOUSE_CREW_CHILD === "1";

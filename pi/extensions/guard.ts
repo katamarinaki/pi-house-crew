@@ -14,7 +14,7 @@ const COMMANDS: [RegExp, string][] = [
 	[/\b(npm|yarn|pnpm)\s+publish\b/, "publishes a package"],
 	[/\bpi\s+auth\s+print-|\bgh\s+auth\s+token\b|\bprintenv\b|((^|\n|;|&&|\|\|)\s*|[&|]\s+|\$\(\s*)env[ \t]*(?=$|[\n;|&>)])/, "prints credentials or the environment"],
 ];
-const SECRETS =
+export const SECRETS =
 	/\.ssh\/(?!config\b|known_hosts\b)|\.gnupg\b|\.aws\/credentials|\.netrc\b|\.foundry\/keystores|\/keystore\/|\.pi\/agent\/auth\.json|\.pem\b|(^|[\s/'"=])\.env(?!\.(example|sample|template))([.*?][\w.*?]*)?(?=$|[\s'";|&)])/;
 
 export default function (pi: ExtensionAPI) {
@@ -25,7 +25,7 @@ export default function (pi: ExtensionAPI) {
 		if (!text) return;
 		const reason =
 			(event.toolName === "bash" && COMMANDS.find(([re]) => re.test(text))?.[1]) ||
-			(SECRETS.test(text) && "touches a file that usually holds secrets");
+			(SECRETS.test(text.toLowerCase()) && "touches a file that usually holds secrets");
 		if (!reason) return;
 		if (ctx.hasUI && (await ctx.ui.confirm(`Allow this? It ${reason}.`, text))) return;
 		return {

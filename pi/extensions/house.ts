@@ -31,6 +31,7 @@ export default function (pi: ExtensionAPI) {
 	});
 
 	pi.on("before_agent_start", (event) => {
+		if (process.env.PI_HOUSE_CREW_SCRIBE) return;
 		const { sections } = event.systemPromptOptions;
 		sections.house_rules = isChild ? shared : shared + mainOnly;
 		if (!isChild) touch(process.env.PI_HOUSE_CREW_SCRATCH!);

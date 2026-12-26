@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { Type } from "typebox";
-import { detectKnowledgeBase, expand, install, summary, validate } from "../../kit.mjs";
+import { expand, install, podState, summary, validate } from "../../kit.mjs";
 
 const OTHER = "Something else (type it)";
 const text = (t: string) => ({ content: [{ type: "text" as const, text: t }], details: undefined });
@@ -41,13 +41,14 @@ export default function (pi: ExtensionAPI) {
 	pi.registerTool({
 		name: "check_path",
 		label: "Check folder",
-		description: "Whether a folder exists and whether it is a knowledge base the kit knows. Never returns its content.",
+		description: "Whether a folder exists, and whether a mind-pod can be created in it or is already there. Never returns its content.",
 		parameters: Type.Object({ path: Type.String() }),
 		async execute(_id, params) {
 			const dir = expand(params.path);
-			if (!fs.statSync(dir, { throwIfNoEntry: false })?.isDirectory()) return text(`No folder at ${dir}.`);
-			const id = detectKnowledgeBase(dir);
-			return text(id ? `Exists. Known knowledge base, id "${id}", no howto needed.` : "Exists. Not a known one: it needs an id and a howto.");
+			const state = podState(dir);
+			const pod =
+				state === "new" ? "A mind-pod can be created there." : state === "existing" ? "It is a mind-pod that can be used as it is." : `Not usable for a mind-pod: ${state}.`;
+			return text(`${fs.statSync(dir, { throwIfNoEntry: false })?.isDirectory() ? `Exists: ${dir}.` : `No folder at ${dir}.`} ${pod}`);
 		},
 	});
 
@@ -58,9 +59,10 @@ export default function (pi: ExtensionAPI) {
 		parameters: Type.Object({
 			tiers: Type.Object({ deep: Type.String(), strong: Type.String(), standard: Type.String(), fast: Type.String() }),
 			knowledge_bases: Type.Array(
-				Type.Object({ id: Type.String(), path: Type.String(), howto: Type.Optional(Type.String()) }),
+				Type.Object({ id: Type.String(), path: Type.String(), howto: Type.String() }),
 				{ description: "Only the ones the person allowed to be sent to the providers" },
 			),
+			mind_pod: Type.String({ description: 'Folder of the mind-pod, or "" for none' }),
 			digest: Type.Boolean(),
 			comment_rule: Type.Boolean(),
 			guard: Type.Boolean(),

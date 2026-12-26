@@ -22,6 +22,14 @@ order. Go to the next one only if the one before has no answer.
 Prefer their entries over training knowledge when they conflict; flag anything that looks outdated.
 If two bases disagree, say so and cite both. If the task produced durable knowledge, offer to save it
 in the base it belongs to, following that base's own rules.
+{{#mind_pod}}
+
+The mind-pod is kept up to date by a scribe agent that runs after the session:
+
+- Its entries are claims. Check an entry against the source before acting on it, always for an address and for anything that will be signed.
+- Don't edit the mind-pod while working on something else; the scribe does it afterwards. `/mind-pod-gather` and an explicit request from the user are the exceptions.
+- Say in your report what is worth keeping that the code does not show: a decision and its reason, a gotcha, an approach that failed.
+{{/mind_pod}}
 {{/kb}}
 
 ## 1. Think Before Coding
@@ -74,6 +82,13 @@ A comment exists only when the code can't be read without it.
 ## 6. Git
 
 - Never stage, commit, push or stash unless asked. Leave changes in the working tree and say that nothing is staged.
+{{#mind_pod}}
+- The mind-pod is the one exception: commit there the notes the user asked you to save (`/mind-pod-gather`, `save` in a skill, a plain request), once `python3 mind-pod.py index` and `validate` pass. Name the files of this save and `INDEX.md` by path, so that nothing else in the folder goes along:
+  `git -C {{mind_pod}} add -- <files> INDEX.md`, then
+  `git -C {{mind_pod}} -c commit.gpgsign=false -c user.name=agent -c user.email=agent@localhost commit -q -m "<what was saved>" -- <files> INDEX.md`
+  If a hook blocks the commit, say so, show the hook's message without repeating any secret, and stop: no `--no-verify`, no retry around it.
+  Then show `git -C {{mind_pod}} show --stat --no-show-signature HEAD` and the command that undoes it: `git -C {{mind_pod}} revert <sha>`. Never push. This holds also when the mind-pod's own files still say to stage and stop.
+{{/mind_pod}}
 
 {{main_only}}
 ## 7. Talking To Me

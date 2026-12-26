@@ -25,4 +25,4 @@ procedure disagree, the procedure wins. Run `mind-pod.py` from `{{mind_pod}}`.
   yourself from their reports — a subagent never writes into mind-pod.
 - **Small target**: read inline; subagents cost more than they save.
 - **URL target**: fetch the pages with `curl`; pin each claim to the URL and today's date.
-- **Never commit.** Stage, show `git diff --cached --stat`, stop.
+- **Step 6 ends with a commit**, made as the Git section of the house rules says, also when the mind-pod's own files still say to stage and stop. Never push.
