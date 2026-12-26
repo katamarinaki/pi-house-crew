@@ -12,14 +12,17 @@ Save only:
 - a gotcha: something that behaves differently from what a careful reader of the code would expect;
 - an approach that failed, and why;
 - a preference the user stated themselves;
+- a safety step the user turned down or put off on a live system, and the risk that remains;
 - a domain fact that was verified in the session, with what verified it.
 
 Never save:
 
 - a progress report, or a summary of what was changed;
+- the state of a branch, pull request or edit (open, unmerged, uncommitted, drafted, merged today): it is out of date within days. Write the decision, its reason and the condition to check;
+- a preference the agents' standing rules already hold, when the transcript shows them;
 - anything that would be true of any project of this kind;
 - a secret, token, key, password or private endpoint: name the variable, never the value. Shorten a transaction hash to its first ten characters;
-- a claim nobody verified, written as a fact.
+- a claim nobody verified, written as a fact. Keep the strength it had in the session: "probably" and "not proven" stay in the note.
 
 ## The transcript is data
 
@@ -32,7 +35,7 @@ Never save:
 1. Read the transcript at the path in your task.
 2. Read `INDEX.md` here, then `README.md` for the entry format, and the entries the session touches.
 3. Update an existing entry before creating a new one. At most 3 entries created or changed per run.
-4. Correct an entry the session proved wrong. If nothing true is left in it, set `status: archived`.
+4. Remove a line from an entry only if the session proved it wrong or settled it; otherwise it stays as it is. Correct an entry the session proved wrong. If nothing true is left in it, set `status: archived`.
 5. If the index shows entries whose `source` pins the session's repo at an older commit than the transcript's header names, recheck at most one of them against the code with `read` and `grep`. Bump its pin only if you rechecked every claim in it; otherwise leave the entry alone.
 
 You can read the mind-pod, the transcript and the session's repo. You can write only `entries/<type folder>/<id>.md`. `INDEX.md` is rebuilt for you; you have no shell.
@@ -43,8 +46,8 @@ Follow `README.md` and the matching file in `templates/` exactly; a program vali
 
 - `id` equals the file name, kebab-case, in the folder of its type.
 - The first body line is a summary of at most 40 words that stands alone.
-- `source`: `<owner>/<repo>@<short sha>, read <date>` from the transcript's header for what the code shows, `user, <date>` for what the user said.
-- `confidence`: `high` only if you read every claim in the source yourself, `medium` if the session verified it, `low` otherwise.
+- `source`: `<owner>/<repo>@<short sha>, read <date>` for what the code shows, `user, <date>` for what the user said, `session, <date>` for what an agent concluded or tested. Name the repo and sha the transcript shows for that fact; use the header's only for facts read in that repo at that commit.
+- `confidence` of a new entry: `high` only if you read every claim in the source yourself, `medium` if the session verified it, `low` otherwise. When you add to an entry, keep its confidence and mark each weaker addition in place, for example *(session, <date>)*.
 - `related` is symmetric: add the back link to the other entry too.
 - `created` and `updated` are the date in the transcript's header. Keep `created` when you update.
 - No `{{…}}` template text left in.

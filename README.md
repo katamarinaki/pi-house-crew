@@ -58,7 +58,9 @@ Honest limits: a note can be wrong, so agents are told to check notes against th
 
 Edit `core/`, not the installed copy, then run `node kit.mjs install`.
 
-## Credits
+## Licence and credits
+
+pi-house-crew is under the [MIT licence](LICENSE).
 
 Three skills come from other projects, all under the MIT licence. Each folder holds its licence.
 
