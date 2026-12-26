@@ -122,8 +122,7 @@ function check(clone) {
 	if (outside) return { reject: `the scribe changed ${outside}, outside entries/` };
 	const links = fs.readdirSync(path.join(clone, "entries"), { recursive: true, withFileTypes: true }).some((e) => e.isSymbolicLink());
 	if (links) return { reject: "a symlink under entries/" };
-	const created = status.filter((l) => l.startsWith("??")).length;
-	if (created > 3) return { reject: `the scribe created ${created} new entries; at most 3 are allowed in one run` };
+	if (changed.length > 5) return { reject: `the scribe changed ${changed.length} entries; at most 5 are allowed in one run` };
 	const errors = lint(clone);
 	if (errors) return { errors };
 	git(clone, "add", "--", "entries", "INDEX.md");

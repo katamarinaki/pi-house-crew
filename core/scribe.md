@@ -34,7 +34,7 @@ Never save:
 
 1. Read the transcript at the path in your task.
 2. Read `INDEX.md` here, then `README.md` for the entry format, and the entries the session touches.
-3. Update an existing entry before creating a new one. At most 3 entries created or changed per run.
+3. Update an existing entry before creating a new one. At most 3 entries created or changed per run, plus up to 2 more where you only add a back link.
 4. Remove a line from an entry only if the session proved it wrong or settled it; otherwise it stays as it is. Correct an entry the session proved wrong. If nothing true is left in it, set `status: archived`.
 5. If the index shows entries whose `source` pins the session's repo at an older commit than the transcript's header names, recheck at most one of them against the code with `read` and `grep`. Bump its pin only if you rechecked every claim in it; otherwise leave the entry alone.
 
