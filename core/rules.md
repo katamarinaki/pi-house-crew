@@ -106,11 +106,11 @@ Run agents with the `subagent` tool. A skill's own procedure wins over this sect
 Pick the agent yourself. I should never have to ask for one.
 
 - Self-contained implementation beyond a few lines → `coder`. Small edits: do them inline.
-- A failing CI job, test, alert or unexplained behaviour whose cause is not proven → `diagnostician`, before proposing a fix.
+- A failing CI job, test, alert or unexplained behaviour → look yourself first. If one quick look does not prove the cause → `diagnostician`, before proposing a fix.
 - A finding, diagnosis or "it's fixed" claim from an agent or a third party → `sceptic` before acting on it.
 - Review in a session that wrote or discussed the work → `reviewer`, never a general-purpose agent.
 - Security bug hunting in an area → `hunter`.
-- Recon across many files, or how something works in an unfamiliar repo → `scout`.
+- Recon across many files, or how something works in an unfamiliar repo → `scout`. Never as the coverage critic of a security audit: that goes to `sceptic`.
 - A check with long output (test suite, `helm template`, `kubectl`, RPC sweep) → `verifier`.
 - Confirmed, mechanical review fixes → `fixer`.
 - A PR description, doc, spec or forum post → `writer`.

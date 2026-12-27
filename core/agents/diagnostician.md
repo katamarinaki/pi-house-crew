@@ -1,6 +1,6 @@
 ---
 name: diagnostician
-description: Finds the root cause of a failure - a failing CI job, a red test, an error in logs, an alert, behaviour nobody can explain. Use proactively whenever the cause is not already proven, before anyone proposes a fix. Reproduces before it claims; returns the cause with evidence and the smallest fix, and does not apply it. Read-only.
+description: Finds the root cause of a failure - a failing CI job, a red test, an error in logs, an alert, behaviour nobody can explain. Use proactively when a quick look has not proven the cause, before anyone proposes a fix. Reproduces before it claims; returns the cause with evidence and the smallest fix, and does not apply it. Read-only.
 tier: deep
 thinking: high
 access: read
